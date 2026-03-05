@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Inter:wght@200;300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #faf7f4;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  #splash {
+    position: fixed;
+    inset: 0;
+    background: #faf7f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: pointer;
+    transition: opacity 0.8s ease;
+  }
+  #splash.hide { opacity: 0; pointer-events: none; }
+
+  .splash-flower {
+    font-size: 3.5rem;
+    margin-bottom: 28px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+
+  .splash-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.6rem;
+    color: #3a2e2e;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .splash-hint {
+    font-size: 0.68rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #c4a49a;
+    font-weight: 200;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  #main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease 0.4s;
+  }
+  #main.show { opacity: 1; }
+
+  .top { font-size: 1.6rem; letter-spacing: 14px; margin-bottom: 48px; }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    color: #3a2e2e;
+    letter-spacing: 2px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .date {
+    font-weight: 200;
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #b0a09a;
+    margin-bottom: 60px;
+  }
+
+  .divider {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, #d4b8b0, transparent);
+    margin: 0 auto 60px;
+  }
+
+  .note {
+    max-width: 360px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    color: #6a5550;
+    line-height: 2.1;
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  .things {
+    display: flex; gap: 28px;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 60px;
+    filter: saturate(0.7);
+  }
+  .things span { animation: breathe 4s ease-in-out infinite; }
+  .things span:nth-child(2) { animation-delay: 1s; }
+  .things span:nth-child(3) { animation-delay: 2s; }
+  .things span:nth-child(4) { animation-delay: 3s; }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50%       { transform: scale(1.12); opacity: 1; }
+  }
+
+  .now-playing {
+    display: flex; align-items: center; gap: 10px;
+    background: white;
+    border: 1px solid #ede4e0;
+    border-radius: 40px;
+    padding: 8px 18px 8px 10px;
+    box-shadow: 0 4px 20px rgba(180,140,130,0.08);
+    margin-bottom: 50px;
+  }
+
+  .vinyl {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: radial-gradient(circle, #3a2e2e 28%, #6a5550 48%, #3a2e2e 50%, #c4a49a 78%, #e8ddd8 100%);
+    animation: spin 4s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .np-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 0.88rem; color: #3a2e2e;
+  }
+  .np-artist {
+    font-size: 0.62rem; letter-spacing: 2px;
+    text-transform: uppercase; color: #b0a09a; font-weight: 200;
+  }
+
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 16px; margin-left: 4px; }
+  .bar { width: 3px; background: #c4a49a; border-radius: 2px; animation: eq 0.8s ease-in-out infinite; }
+  .bar:nth-child(1) { height: 8px; }
+  .bar:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+  .bar:nth-child(3) { height: 14px; animation-delay: 0.3s; }
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.3); }
+    50%       { transform: scaleY(1); }
+  }
+
+  .sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 0.88rem;
+    letter-spacing: 4px; color: #c4a49a; text-transform: uppercase;
+  }
+
+  .petal {
+    position: fixed; pointer-events: none;
+    font-size: 0.9rem; opacity: 0;
+    animation: drift linear infinite;
+    filter: saturate(0.5) brightness(1.1);
+  }
+  @keyframes drift {
+    0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10%  { opacity: 0.35; }
+    90%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(105vh) rotate(200deg); }
+  }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-flower">🌸</div>
+  <p class="splash-title">something for you</p>
+  <p class="splash-hint">tap anywhere to open</p>
+</div>
+
+<div id="main">
+  <div class="top">🌸</div>
+  <h1>good morning,<br>you.</h1>
+  <p class="date" id="dateEl"></p>
+  <div class="divider"></div>
+  <p class="note">
+    soft like a sleeping cat,<br>
+    gentle like a baby's breath,<br>
+    quiet like a flower opening —<br>
+    that's how this morning feels<br>
+    knowing you're in it.
+  </p>
+  <div class="things">
+    <span>🐱</span><span>👶🏻</span><span>🌷</span><span>🤍</span>
+  </div>
+  <div class="now-playing">
+    <div class="vinyl"></div>
+    <div>
+      <div class="np-title">The Fate of Ophelia</div>
+      <div class="np-artist">Taylor Swift</div>
+    </div>
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
+  <p class="sign">good morning &nbsp;·&nbsp; always</p>
+</div>
+
+<audio id="audio" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+  document.getElementById('dateEl').textContent =
+    new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+
+  const splash = document.getElementById('splash');
+  const main   = document.getElementById('main');
+  const audio  = document.getElementById('audio');
+
+  function enter() {
+    audio.play();
+    splash.classList.add('hide');
+    main.classList.add('show');
+    spawnPetals();
+  }
+
+  splash.addEventListener('click', enter);
+  splash.addEventListener('touchstart', enter, { passive: true });
+
+  function spawnPetals() {
+    const em = ['🌸','🌷','🌼'];
+    function petal() {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.textContent = em[Math.floor(Math.random() * em.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const dur = 10 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = Math.random() * 4 + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 5) * 1000);
+    }
+    for (let i = 0; i < 12; i++) petal();
+    setInterval(petal, 2000);
+  }
+</script>
+</body>
+</html>
